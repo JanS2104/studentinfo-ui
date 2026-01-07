@@ -1,0 +1,132 @@
+<!-- 
+<h2>Student List</h2>
+
+<table border="1">
+  <thead>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Age</th>
+     <th>Action</th> -->
+  <!-- </thead>
+
+  <tbody>
+    <tr *ngFor="let s of students">
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.course }}</td>
+    <td>{{ s.age }}</td>
+    </tr>
+  </tbody>
+
+
+
+
+
+
+
+  
+
+</table>  --> 
+<!-- 
+
+<div *ngIf="students.length > 0">
+<div *ngFor="let s of students">
+  <p>{{s.name}}</p>
+</div>
+</div>
+
+
+
+
+<p>{{name}}</p> -->
+
+
+
+
+
+
+
+
+
+
+ <h2>Add Student</h2>
+
+<form #studentForm="ngForm" (ngSubmit)="addStudent(studentForm)">
+
+  <div>
+    <input
+      name="name"
+      [(ngModel)]="student.name"
+      placeholder="Name"
+      required
+    />
+    <small style="color:red">{{ errors.name }}</small>
+  </div>
+
+  <div>
+    <input
+      name="email"
+      [(ngModel)]="student.email"
+      placeholder="Email"
+      required
+      email
+    />
+    <small style="color:red">{{ errors.email }}</small>
+  </div>
+
+  <div>
+    <input
+      name="course"
+      [(ngModel)]="student.course"
+      placeholder="Course"
+      required
+    />
+    <small style="color:red">{{ errors.course }}</small>
+  </div>
+
+  <div>
+    <input
+      type="number"
+      name="age"
+      [(ngModel)]="student.age"
+      placeholder="Age"
+      required
+      min="18"
+    />
+    <small style="color:red">{{ errors.age }}</small>
+  </div>
+
+  <button type="submit" [disabled]="studentForm.invalid">
+    Add
+  </button>
+
+</form>
+
+<hr>
+
+<h2>Student List</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Age</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let s of students">
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.course }}</td>
+    <td>{{ s.age }}</td>
+    <td>
+      <!-- <button (click)="deleteStudent(s.id!)">Delete</button> -->
+    </td>
+  </tr>
+</table> 
